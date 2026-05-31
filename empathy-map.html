@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Empathy Map — FitFlow UX Research</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0e0c;
+    --cream: #f5f0e8;
+    --coral: #e8533a;
+    --teal: #1a9e8a;
+    --gold: #d4a843;
+    --lavender: #7c6fcd;
+    --sky: #3a8fd4;
+    --warm-gray: #8a8278;
+    --card-bg: #ffffff;
+    --border: #e0d8cc;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 48px 60px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: var(--coral);
+    opacity: 0.15;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 200px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: var(--teal);
+    opacity: 0.12;
+  }
+  .header-tag {
+    display: inline-block;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--coral);
+    border: 1px solid var(--coral);
+    padding: 4px 12px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+  }
+  header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 800;
+    line-height: 1.05;
+    max-width: 700px;
+  }
+  header h1 em {
+    font-style: normal;
+    color: var(--coral);
+  }
+  header p {
+    margin-top: 16px;
+    font-size: 15px;
+    color: #a09890;
+    max-width: 560px;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+  .header-meta {
+    display: flex;
+    gap: 32px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+  }
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .meta-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+    font-weight: 600;
+  }
+  .meta-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--cream);
+  }
+
+  /* ── MAIN LAYOUT ── */
+  main {
+    padding: 60px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    max-width: 80px;
+  }
+
+  /* ── PERSONA CARDS ── */
+  .personas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    margin-bottom: 64px;
+  }
+
+  .persona-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 32px;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .persona-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 48px rgba(15,14,12,0.12);
+  }
+  .persona-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+  }
+  .persona-card.p1::before { background: var(--coral); }
+  .persona-card.p2::before { background: var(--teal); }
+  .persona-card.p3::before { background: var(--lavender); }
+
+  .persona-avatar {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin-bottom: 20px;
+  }
+  .p1 .persona-avatar { background: #fdeee9; }
+  .p2 .persona-avatar { background: #e6f5f2; }
+  .p3 .persona-avatar { background: #eeeaf8; }
+
+  .persona-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+  }
+  .persona-title {
+    font-size: 13px;
+    color: var(--warm-gray);
+    margin-top: 4px;
+    margin-bottom: 20px;
+  }
+
+  .persona-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 99px;
+    margin-bottom: 20px;
+  }
+  .p1 .persona-badge { background: #fdeee9; color: var(--coral); }
+  .p2 .persona-badge { background: #e6f5f2; color: var(--teal); }
+  .p3 .persona-badge { background: #eeeaf8; color: var(--lavender); }
+
+  .persona-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .stat-box {
+    background: var(--cream);
+    border-radius: 8px;
+    padding: 12px;
+  }
+  .stat-box .stat-label {
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+    margin-bottom: 4px;
+  }
+  .stat-box .stat-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .persona-section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+    margin: 16px 0 8px;
+  }
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tag {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    background: var(--cream);
+    color: var(--ink);
+    border: 1px solid var(--border);
+  }
+  .tag.goal { border-color: #b3d9d2; background: #e6f5f2; color: #1a7a6a; }
+  .tag.pain { border-color: #f2c4bb; background: #fdeee9; color: #c04030; }
+
+  /* ── EMPATHY MAP ── */
+  .empathy-map-wrap {
+    margin-bottom: 64px;
+  }
+
+  .empathy-map {
+    display: grid;
+    grid-template-areas:
+      "thinks   hears"
+      "sees     feels"
+      "says     does"
+      "pains    gains";
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .em-cell {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 28px;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s ease;
+  }
+  .em-cell:hover { transform: scale(1.01); }
+
+  .em-cell.thinks  { grid-area: thinks;  border-top: 3px solid var(--coral); }
+  .em-cell.hears   { grid-area: hears;   border-top: 3px solid var(--sky); }
+  .em-cell.sees    { grid-area: sees;    border-top: 3px solid var(--gold); }
+  .em-cell.feels   { grid-area: feels;   border-top: 3px solid var(--lavender); }
+  .em-cell.says    { grid-area: says;    border-top: 3px solid var(--teal); }
+  .em-cell.does    { grid-area: does;    border-top: 3px solid var(--ink); }
+  .em-cell.pains   { grid-area: pains;   background: #fff5f3; border: 1px solid #f2c4bb; }
+  .em-cell.gains   { grid-area: gains;   background: #f0faf7; border: 1px solid #b3d9d2; }
+
+  .em-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+    display: block;
+  }
+  .em-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .em-subtitle {
+    font-size: 12px;
+    color: var(--warm-gray);
+    font-style: italic;
+    margin-bottom: 16px;
+  }
+  .em-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .em-items li {
+    font-size: 13.5px;
+    line-height: 1.55;
+    padding-left: 16px;
+    position: relative;
+    color: #3a3530;
+  }
+  .em-items li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--warm-gray);
+    font-size: 11px;
+    top: 2px;
+  }
+  .em-cell.pains .em-items li::before { color: var(--coral); content: '✕'; font-size: 10px; top: 3px; }
+  .em-cell.gains .em-items li::before { color: var(--teal); content: '✓'; font-size: 11px; top: 2px; }
+
+  .pains .em-title { color: var(--coral); }
+  .gains .em-title { color: var(--teal); }
+
+  /* ── INSIGHTS ── */
+  .insights-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin-bottom: 64px;
+  }
+  .insight-card {
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: 12px;
+    padding: 28px;
+  }
+  .insight-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--coral);
+    line-height: 1;
+    margin-bottom: 12px;
+    opacity: 0.9;
+  }
+  .insight-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .insight-card p {
+    font-size: 13px;
+    color: #9a9288;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* ── HMW ── */
+  .hmw-box {
+    background: var(--coral);
+    color: white;
+    border-radius: 20px;
+    padding: 48px;
+    text-align: center;
+    margin-bottom: 60px;
+  }
+  .hmw-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0.75;
+    margin-bottom: 16px;
+  }
+  .hmw-box h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(22px, 3.5vw, 36px);
+    font-weight: 800;
+    line-height: 1.3;
+    max-width: 720px;
+    margin: 0 auto 24px;
+  }
+  .hmw-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    list-style: none;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  .hmw-list li {
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 99px;
+    padding: 6px 18px;
+    font-size: 13px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: #9a9288;
+    text-align: center;
+    padding: 28px;
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+  footer strong { color: var(--cream); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .persona-card, .em-cell, .insight-card {
+    animation: fadeUp 0.5s ease both;
+  }
+  .persona-card:nth-child(1) { animation-delay: 0.05s; }
+  .persona-card:nth-child(2) { animation-delay: 0.15s; }
+  .persona-card:nth-child(3) { animation-delay: 0.25s; }
+
+  @media (max-width: 768px) {
+    header, main { padding: 32px 24px; }
+    .empathy-map { grid-template-areas: none; grid-template-columns: 1fr; }
+    .em-cell { grid-area: auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════ HEADER ══════════════════ -->
+<header>
+  <div class="header-tag">UX Research · Project 01</div>
+  <h1>The <em>Empathy</em> Map<br>🧠 Understanding User Pain</h1>
+  <p>A deep-dive UX research document for FitFlow — a fitness app targeting busy office professionals who struggle to find time for exercise.</p>
+  <div class="header-meta">
+    <div class="meta-item">
+      <span class="meta-label">Product</span>
+      <span class="meta-value">FitFlow App</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Role</span>
+      <span class="meta-value">UX Researcher</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Phase</span>
+      <span class="meta-value">Discovery · Empathize</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Audience</span>
+      <span class="meta-value">Office Professionals</span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ══════════════════ USER PERSONAS ══════════════════ -->
+  <div class="section-label">01 — User Personas</div>
+  <div class="personas-grid">
+
+    <!-- Persona 1 -->
+    <div class="persona-card p1">
+      <div class="persona-avatar">👩‍💼</div>
+      <div class="persona-name">Sarah M.</div>
+      <div class="persona-title">Marketing Manager · Age 32 · Chicago</div>
+      <span class="persona-badge">Primary Persona</span>
+      <div class="persona-stats">
+        <div class="stat-box">
+          <div class="stat-label">Work Hours</div>
+          <div class="stat-value">50+ hrs/wk</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Last Workout</div>
+          <div class="stat-value">3 weeks ago</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Tech Comfort</div>
+          <div class="stat-value">High</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Budget</div>
+          <div class="stat-value">$15–30/mo</div>
+        </div>
+      </div>
+      <div class="persona-section-title">Goals</div>
+      <div class="tag-list">
+        <span class="tag goal">Lose 10 lbs</span>
+        <span class="tag goal">Reduce stress</span>
+        <span class="tag goal">Build consistency</span>
+        <span class="tag goal">Feel energized</span>
+      </div>
+      <div class="persona-section-title">Frustrations</div>
+      <div class="tag-list">
+        <span class="tag pain">No time after work</span>
+        <span class="tag pain">Gym guilt</span>
+        <span class="tag pain">Complex workout plans</span>
+        <span class="tag pain">Loses motivation alone</span>
+      </div>
+    </div>
+
+    <!-- Persona 2 -->
+    <div class="persona-card p2">
+      <div class="persona-avatar">👨‍💻</div>
+      <div class="persona-name">David K.</div>
+      <div class="persona-title">Software Engineer · Age 28 · Remote</div>
+      <span class="persona-badge">Secondary Persona</span>
+      <div class="persona-stats">
+        <div class="stat-box">
+          <div class="stat-label">Work Hours</div>
+          <div class="stat-value">45 hrs/wk</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Steps/Day</div>
+          <div class="stat-value">~1,200</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Tech Comfort</div>
+          <div class="stat-value">Expert</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Budget</div>
+          <div class="stat-value">$10–20/mo</div>
+        </div>
+      </div>
+      <div class="persona-section-title">Goals</div>
+      <div class="tag-list">
+        <span class="tag goal">Fix posture</span>
+        <span class="tag goal">Combat desk fatigue</span>
+        <span class="tag goal">Build a habit</span>
+        <span class="tag goal">Track progress</span>
+      </div>
+      <div class="persona-section-title">Frustrations</div>
+      <div class="tag-list">
+        <span class="tag pain">Sedentary lifestyle</span>
+        <span class="tag pain">Back/neck pain</span>
+        <span class="tag pain">Decision fatigue</span>
+        <span class="tag pain">Hates gym culture</span>
+      </div>
+    </div>
+
+    <!-- Persona 3 -->
+    <div class="persona-card p3">
+      <div class="persona-avatar">👩‍⚕️</div>
+      <div class="persona-name">Priya R.</div>
+      <div class="persona-title">HR Director · Age 41 · New York</div>
+      <span class="persona-badge">Tertiary Persona</span>
+      <div class="persona-stats">
+        <div class="stat-box">
+          <div class="stat-label">Work Hours</div>
+          <div class="stat-value">55+ hrs/wk</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Family</div>
+          <div class="stat-value">2 kids</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Tech Comfort</div>
+          <div class="stat-value">Medium</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Budget</div>
+          <div class="stat-value">$20–40/mo</div>
+        </div>
+      </div>
+      <div class="persona-section-title">Goals</div>
+      <div class="tag-list">
+        <span class="tag goal">Manage anxiety</span>
+        <span class="tag goal">Stay healthy</span>
+        <span class="tag goal">Quick workouts</span>
+        <span class="tag goal">Role model for kids</span>
+      </div>
+      <div class="persona-section-title">Frustrations</div>
+      <div class="tag-list">
+        <span class="tag pain">Zero free time</span>
+        <span class="tag pain">Caregiver fatigue</span>
+        <span class="tag pain">Feels guilty for self-care</span>
+        <span class="tag pain">Overwhelmed by info</span>
+      </div>
+    </div>
+
+  </div><!-- /personas-grid -->
+
+  <!-- ══════════════════ EMPATHY MAP ══════════════════ -->
+  <div class="section-label">02 — Empathy Map (Composite User)</div>
+  <div class="empathy-map-wrap">
+    <div class="empathy-map">
+
+      <!-- THINKS -->
+      <div class="em-cell thinks">
+        <span class="em-icon">💭</span>
+        <div class="em-title">THINKS &amp; BELIEVES</div>
+        <div class="em-subtitle">What occupies their mind (even unsaid)?</div>
+        <ul class="em-items">
+          <li>"I should work out, but I'm just too busy right now."</li>
+          <li>"If I can't do a full hour, what's even the point?"</li>
+          <li>"I've tried apps before — they never stick."</li>
+          <li>"My health is suffering because of my job."</li>
+          <li>"I'll start Monday… again."</li>
+          <li>Believes fitness requires a big time commitment</li>
+          <li>Feels like a failure for not being consistent</li>
+        </ul>
+      </div>
+
+      <!-- HEARS -->
+      <div class="em-cell hears">
+        <span class="em-icon">👂</span>
+        <div class="em-title">HEARS</div>
+        <div class="em-subtitle">What are they hearing from their environment?</div>
+        <ul class="em-items">
+          <li>Colleagues talking about marathon training &amp; gym PRs</li>
+          <li>Manager praising "work-life balance" without modeling it</li>
+          <li>"Just wake up at 5am and work out!" — social media</li>
+          <li>Ads: "Get fit in 7 minutes!"</li>
+          <li>Doctor warning about sedentary risks</li>
+          <li>Partner suggesting they get more exercise</li>
+          <li>Podcasts on productivity and biohacking</li>
+        </ul>
+      </div>
+
+      <!-- SEES -->
+      <div class="em-cell sees">
+        <span class="em-icon">👀</span>
+        <div class="em-title">SEES</div>
+        <div class="em-subtitle">What do they observe in their world?</div>
+        <ul class="em-items">
+          <li>Fit Instagram influencers with "perfect" routines</li>
+          <li>Coworkers using standing desks and fitness bands</li>
+          <li>Cluttered desk, long to-do list, back-to-back meetings</li>
+          <li>Gym clothes collecting dust in the corner</li>
+          <li>Apps downloaded — and abandoned — on their phone</li>
+          <li>Others seemingly managing work + health effortlessly</li>
+        </ul>
+      </div>
+
+      <!-- FEELS -->
+      <div class="em-cell feels">
+        <span class="em-icon">❤️</span>
+        <div class="em-title">FEELS &amp; EMOTIONS</div>
+        <div class="em-subtitle">What are their emotional states?</div>
+        <ul class="em-items">
+          <li><strong>Guilty</strong> — for skipping workouts repeatedly</li>
+          <li><strong>Overwhelmed</strong> — by work demands &amp; life admin</li>
+          <li><strong>Hopeful</strong> — every time they download a new app</li>
+          <li><strong>Ashamed</strong> — of where their fitness has gone</li>
+          <li><strong>Tired</strong> — mentally and physically by end of day</li>
+          <li><strong>Frustrated</strong> — solutions feel unrealistic</li>
+          <li><strong>Inspired (briefly)</strong> — by success stories online</li>
+        </ul>
+      </div>
+
+      <!-- SAYS -->
+      <div class="em-cell says">
+        <span class="em-icon">🗣️</span>
+        <div class="em-title">SAYS &amp; DOES (Public)</div>
+        <div class="em-subtitle">What do they say out loud to others?</div>
+        <ul class="em-items">
+          <li>"I've been meaning to get back into the gym."</li>
+          <li>"Work has just been crazy lately."</li>
+          <li>"I walk sometimes — that counts, right?"</li>
+          <li>"I tried that app, it was too complicated."</li>
+          <li>"I just need something simple and fast."</li>
+          <li>Talks about wanting to "get healthy" in general terms</li>
+        </ul>
+      </div>
+
+      <!-- DOES -->
+      <div class="em-cell does">
+        <span class="em-icon">🏃</span>
+        <div class="em-title">DOES (Behaviors)</div>
+        <div class="em-subtitle">What actions do they actually take?</div>
+        <ul class="em-items">
+          <li>Downloads fitness apps but opens them &lt; 3 times</li>
+          <li>Takes elevator instead of stairs "to save time"</li>
+          <li>Buys healthy food, ends up ordering delivery</li>
+          <li>Sets 5am alarms — snoozes them</li>
+          <li>Scrolls fitness content at night without acting</li>
+          <li>Joins gym, cancels membership 2 months later</li>
+          <li>Does random workouts with no real structure</li>
+        </ul>
+      </div>
+
+      <!-- PAINS -->
+      <div class="em-cell pains">
+        <span class="em-icon">😣</span>
+        <div class="em-title">PAINS &amp; FEARS</div>
+        <div class="em-subtitle">What are the real barriers and worries?</div>
+        <ul class="em-items">
+          <li>Fear of wasted investment if they quit again</li>
+          <li>No energy left for exercise after a full day</li>
+          <li>Workouts feel all-or-nothing, not flexible</li>
+          <li>Lack of accountability and social support</li>
+          <li>Information overload — too many conflicting tips</li>
+          <li>Body image issues creating avoidance</li>
+          <li>Feels like fitness content isn't "for people like me"</li>
+        </ul>
+      </div>
+
+      <!-- GAINS -->
+      <div class="em-cell gains">
+        <span class="em-icon">🌟</span>
+        <div class="em-title">GAINS &amp; HOPES</div>
+        <div class="em-subtitle">What success looks and feels like for them?</div>
+        <ul class="em-items">
+          <li>A sustainable, manageable routine that fits their life</li>
+          <li>Feeling energized, not exhausted, during the workday</li>
+          <li>Visible progress without obsessing over it</li>
+          <li>Workouts that take 10–20 min with no equipment</li>
+          <li>An app that adapts to their schedule — not the reverse</li>
+          <li>Feeling proud and in control of their wellbeing</li>
+          <li>Building a habit that finally sticks</li>
+        </ul>
+      </div>
+
+    </div>
+  </div><!-- /empathy-map-wrap -->
+
+  <!-- ══════════════════ KEY INSIGHTS ══════════════════ -->
+  <div class="section-label">03 — Key Research Insights</div>
+  <div class="insights-grid">
+    <div class="insight-card">
+      <div class="insight-num">01</div>
+      <h3>Time Scarcity is Perceived, Not Absolute</h3>
+      <p>Users aren't truly too busy — they believe workouts must be long to be valid. A reframe around micro-workouts (7–15 min) could unlock significant behavioral change.</p>
+    </div>
+    <div class="insight-card">
+      <div class="insight-num">02</div>
+      <h3>Guilt is the Core Emotional Driver</h3>
+      <p>Every interaction with fitness — seeing others active, gym guilt, missed alarms — triggers shame. The app must be designed to remove guilt, not amplify it.</p>
+    </div>
+    <div class="insight-card">
+      <div class="insight-num">03</div>
+      <h3>All-or-Nothing Mindset Kills Habits</h3>
+      <p>Users abandon routines after missing one day. The product needs a strong "easy restart" mechanism and celebrate imperfect consistency over perfection.</p>
+    </div>
+    <div class="insight-card">
+      <div class="insight-num">04</div>
+      <h3>Flexibility Over Structure</h3>
+      <p>Rigid programs feel like another obligation. Users need a system that bends to their calendar — not one that demands they bend to it.</p>
+    </div>
+    <div class="insight-card">
+      <div class="insight-num">05</div>
+      <h3>Social Proof Without Comparison</h3>
+      <p>Users are inspired by others' stories but demoralized by comparison. The design must show relatable progress — not extreme transformations.</p>
+    </div>
+    <div class="insight-card">
+      <div class="insight-num">06</div>
+      <h3>Energy, Not Aesthetics, Is the Real Goal</h3>
+      <p>Though users say "lose weight," the deeper motivation is feeling energized at work and reducing mental load. FitFlow should lead with energy and mood benefits.</p>
+    </div>
+  </div>
+
+  <!-- ══════════════════ HOW MIGHT WE ══════════════════ -->
+  <div class="hmw-box">
+    <div class="hmw-label">Design Opportunity · How Might We…</div>
+    <h2>"How might we help busy professionals build a fitness habit that adapts to their life — not the other way around?"</h2>
+    <ul class="hmw-list">
+      <li>HMW reduce decision fatigue?</li>
+      <li>HMW celebrate imperfect progress?</li>
+      <li>HMW fit workouts into calendar gaps?</li>
+      <li>HMW make Day 1 feel safe?</li>
+      <li>HMW remove guilt from the experience?</li>
+      <li>HMW build accountability without social pressure?</li>
+      <li>HMW make 10 min feel worthwhile?</li>
+    </ul>
+  </div>
+
+</main>
+
+<footer>
+  <strong>FitFlow · UX Research Document</strong> &nbsp;·&nbsp; Project 01: The Empathy Map &nbsp;·&nbsp; Phase: Empathize
+</footer>
+
+</body>
+</html>
